@@ -5,7 +5,7 @@ namespace Kodys.Maui.BarcodeScanning;
 
 public abstract class ScannerViewModel : BindableBase
 {
-    private IScannerService ScannerService { get; }
+    protected IScannerService ScannerService { get; }
 
     protected ScannerViewModel(IScannerService scannerService, Shell appShell)
     {
