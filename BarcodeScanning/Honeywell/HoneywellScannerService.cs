@@ -27,6 +27,7 @@ internal class HoneywellScannerService : IScannerService
     {
         this.logger = logger;
         settings = scannerSettings ?? GetDefaultSettings();
+        _ = OpenReaderAsync();
     }
 
     private Dictionary<string, object> GetDefaultSettings() => new Dictionary<string, object>
