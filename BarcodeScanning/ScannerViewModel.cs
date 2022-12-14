@@ -1,4 +1,5 @@
 ﻿using Kodys.Maui.CommonUtils;
+using Microsoft.Extensions.Logging;
 
 namespace Kodys.Maui.BarcodeScanning;
 
@@ -9,17 +10,17 @@ public abstract class ScannerViewModel : BindableBase
     protected ScannerViewModel(IScannerService scannerService, Shell appShell)
     {
         ScannerService = scannerService;
-        appShell.NavigatedTo += AppShell_NavigatedTo;
-        appShell.NavigatedFrom += AppShell_NavigatedFrom;
+        appShell.Appearing += AppShell_Appearing;
+        appShell.Disappearing += AppShell_Disappearing;
     }
 
-    private void AppShell_NavigatedFrom(object? sender, NavigatedFromEventArgs e)
+    private void AppShell_Disappearing(object? sender, EventArgs e)
     {
         ScannerService.BarcodeScannedEventHandler -= ScannerService_BarcodeScannedEventHandler;
         ScannerService.DisableScanner();
     }
 
-    private void AppShell_NavigatedTo(object? sender, NavigatedToEventArgs e)
+    private void AppShell_Appearing(object? sender, EventArgs e)
     {
         ScannerService.BarcodeScannedEventHandler += ScannerService_BarcodeScannedEventHandler;
         if (IsScannerInitialStateAttributeSet())
