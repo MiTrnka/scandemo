@@ -11,11 +11,8 @@ internal class HoneywellScannerService : IScannerService
     private string TAG => GetType().FullName!;
     public event EventHandler<Barcode>? BarcodeScannedEventHandler;
 
-    public HoneywellScannerService(ILogger logger)
+    public HoneywellScannerService(ILogger logger) : this(logger, null)
     {
-        this.logger = logger;
-        settings = GetDefaultSettings();
-        _ = OpenReaderAsync();
     }
 
     ~HoneywellScannerService()
