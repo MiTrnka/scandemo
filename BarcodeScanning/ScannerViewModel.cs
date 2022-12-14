@@ -6,21 +6,21 @@ namespace Kodys.Maui.BarcodeScanning;
 public abstract class ScannerViewModel : BindableBase
 {
     protected IScannerService ScannerService { get; }
+    protected ILogger? Logger { get; }
 
-    protected ScannerViewModel(IScannerService scannerService, Shell appShell)
+    protected ScannerViewModel(IScannerService scannerService, ILogger? logger)
     {
         ScannerService = scannerService;
-        appShell.Appearing += AppShell_Appearing;
-        appShell.Disappearing += AppShell_Disappearing;
+        Logger = logger;
     }
 
-    private void AppShell_Disappearing(object? sender, EventArgs e)
+    internal void OnDisappearing(object? sender, EventArgs e)
     {
         ScannerService.BarcodeScannedEventHandler -= ScannerService_BarcodeScannedEventHandler;
         ScannerService.DisableScanner();
     }
 
-    private void AppShell_Appearing(object? sender, EventArgs e)
+    internal void OnAppearing(object? sender, EventArgs e)
     {
         ScannerService.BarcodeScannedEventHandler += ScannerService_BarcodeScannedEventHandler;
         if (IsScannerInitialStateAttributeSet())
