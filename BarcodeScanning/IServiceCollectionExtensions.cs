@@ -1,6 +1,6 @@
 ﻿namespace Kodys.Maui.BarcodeScanning;
 
-internal static partial class IServiceCollectionExtensions
+public static partial class IServiceCollectionExtensions
 {
     public static void AddHoneywellScanner(this IServiceCollection services, Dictionary<string, object>? scannerSettings = null)
         => AddHoneywellScannerPartial(services, scannerSettings);

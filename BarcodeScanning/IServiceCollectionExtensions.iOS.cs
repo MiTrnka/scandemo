@@ -2,7 +2,7 @@
 
 namespace Kodys.Maui.BarcodeScanning;
 
-internal static partial class IServiceCollectionExtensions
+public static partial class IServiceCollectionExtensions
 {
     static partial void AddHoneywellScannerPartial(IServiceCollection services, Dictionary<string, object>? scannerSettings)
         => throw new Exception("Can't init Honeywell scanner on iOS");

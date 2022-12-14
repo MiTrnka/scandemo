@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Kodys.Maui.BarcodeScanning;
 
-internal static partial class IServiceCollectionExtensions
+public static partial class IServiceCollectionExtensions
 {
     static partial void AddHoneywellScannerPartial(IServiceCollection services, Dictionary<string, object>? scannerSettings)
     {
