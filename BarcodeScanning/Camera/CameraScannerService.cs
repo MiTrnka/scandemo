@@ -1,4 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
+#if ANDROID
+using BarcodeScanner.Mobile.Maui;
+#endif
 
 namespace Kodys.Maui.BarcodeScanning.Camera
 {
@@ -39,6 +42,9 @@ namespace Kodys.Maui.BarcodeScanning.Camera
                 logger?.LogDebug("ZXingService Soft trigger");
                 try
                 {
+#if ANDROID
+                    if (!await BarcodeScanner.Mobile.Maui.Methods.AskForRequiredPermission()) return;
+#endif
                     CameraModalViewModel viewModel = new();
                     viewModel.BarcodeScannedEventHandler += async (sender, barcode) =>
                     {
