@@ -9,7 +9,7 @@ using Kodys.Maui.BarcodeScanning.Camera;
 
 namespace Kodys.Maui.BarcodeScanning;
 
-public static partial class IServiceCollectionExtensions
+internal static partial class IServiceCollectionExtensions
 {
     static partial void AddHoneywellScannerPartial(IServiceCollection services, Dictionary<string, object>? scannerSettings)
     {
@@ -40,26 +40,26 @@ public static partial class IServiceCollectionExtensions
         });
     }
 
-    static partial void AddScannerPartial(IServiceCollection services)
+    static partial void AddScannerPartial(IServiceCollection services, Action<IScannerService> addMauiHandler)
     {
         services.AddSingleton<IScannerService>(serviceProvider =>
         {
             var logger = serviceProvider.GetService<ILogger>();
-            var context = serviceProvider.GetService<Context>();
-            if (context is null) throw new Exception("Can't get Android 'Context' Service");
-
-            if (IsDatawedgeInstaled(context))
+            IScannerService scannerService;
+            if (IsDatawedgeInstaled())
             {
-                return new ZebraScannerService(context, new ScannerConfig(), logger);
+                scannerService = new ZebraScannerService(Platform.AppContext, new ScannerConfig(), logger);
             }
             else if (IsHoneywellTerminal())
             {
-                return new HoneywellScannerService(logger, null);
+                scannerService = new HoneywellScannerService(logger, null);
             }
             else
             {
-                return new CameraScannerService(logger: logger);
+                scannerService = new CameraScannerService(logger: logger);
             }
+            addMauiHandler?.Invoke(scannerService);
+            return scannerService;
         });
     }
 
@@ -68,9 +68,9 @@ public static partial class IServiceCollectionExtensions
         return Build.Manufacturer == "Honeywell";
     }
 
-    private static bool IsDatawedgeInstaled(Context context)
+    private static bool IsDatawedgeInstaled()
     {
-        var installedApplications = context.PackageManager?.GetInstalledApplications(PackageInfoFlags.MetaData).Select(p => p.PackageName) ?? new List<string>();
+        var installedApplications = Platform.AppContext.PackageManager?.GetInstalledApplications(PackageInfoFlags.MetaData).Select(p => p.PackageName) ?? new List<string>();
         return installedApplications.Any(app => app?.Contains("datawedge") ?? false);
     }
 }

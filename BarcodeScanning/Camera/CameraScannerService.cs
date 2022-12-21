@@ -46,9 +46,7 @@ namespace Kodys.Maui.BarcodeScanning.Camera
                         BarcodeScannedEventHandler?.Invoke(this, barcode);
 
                     };
-#if ANDROID
                     await Shell.Current.Navigation.PushModalAsync(new CameraModalPage(viewModel));
-#endif
                 }
                 finally
                 {

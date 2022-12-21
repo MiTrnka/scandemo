@@ -2,9 +2,10 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:gv="clr-namespace:BarcodeScanner.Mobile.Maui;assembly=BarcodeScanner.Mobile.Maui"
-             x:Class="Kodys.Maui.BarcodeScanning.Demo.MainPage">
+             x:Class="Kodys.Maui.BarcodeScanning.Demo.MainPage"
+             x:Name="mainPage">
 
-    <Grid HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+    <Grid HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand" BindingContext="{x:Reference Name=mainPage}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -18,6 +19,7 @@
         <!--Customized Size-->
         <!--<Label Text="Scan QRCode" FontSize="Medium" HorizontalOptions="FillAndExpand" HorizontalTextAlignment="Center" Grid.Row="2"
                    TextColor="Red"/>-->
-        <Button  Grid.Row="0" Text="TEST" BackgroundColor="#0075FF" TextColor="White" Clicked="Test_command"/>
+        <Label Grid.Row="1" x:Name="BarcodeLabel" FontSize="Large"/>
+        <Button Grid.Row="0" Text="TEST" BackgroundColor="#0075FF" TextColor="White" Clicked="Test_command"/>
     </Grid>
 </ContentPage>

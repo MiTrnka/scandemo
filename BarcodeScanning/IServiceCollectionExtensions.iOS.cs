@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Kodys.Maui.BarcodeScanning;
 
-public static partial class IServiceCollectionExtensions
+internal static partial class IServiceCollectionExtensions
 {
     static partial void AddHoneywellScannerPartial(IServiceCollection services, Dictionary<string, object>? scannerSettings)
         => throw new Exception("Can't init Honeywell scanner on iOS");
@@ -22,7 +22,7 @@ public static partial class IServiceCollectionExtensions
         });
     }
 
-    static partial void AddScannerPartial(IServiceCollection services)
+    static partial void AddScannerPartial(IServiceCollection services, Action<IScannerService> addMauiHandler)
     {
         AddCameraScannerPartial(services, null);
     }

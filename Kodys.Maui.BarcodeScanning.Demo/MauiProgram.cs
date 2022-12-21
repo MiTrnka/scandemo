@@ -16,13 +16,8 @@ namespace Kodys.Maui.BarcodeScanning.Demo
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 })
-                .ConfigureMauiHandlers(handlers =>
-                {
-                    // Add the handlers
-                    handlers.AddBarcodeScannerHandler();
-                });
+                .AddCameraScanner();
             builder.Services.AddTransient<MainPage>();
-            builder.Services.AddCameraScanner();
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
