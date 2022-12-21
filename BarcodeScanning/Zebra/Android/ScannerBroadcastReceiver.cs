@@ -19,7 +19,7 @@ internal class ScannerBroadcastReceiver : BroadcastReceiver
             if (source.Equals(DatawedgeKey.SOURCE_RFID))
                 barcodeType = DatawedgeKey.BARCODE_TYPE_RFID;
 
-            ScanDataReceived?.Invoke(this, new Barcode(barcodeData, barcodeType));
+            ScanDataReceived?.Invoke(this, new Barcode(barcodeData, barcodeData, barcodeType));
         }
     }
 }

@@ -10,6 +10,10 @@ public static partial class IServiceCollectionExtensions
         => AddZebraScannerPartial(services, scannerConfig);
     static partial void AddZebraScannerPartial(IServiceCollection services, Kodys.Maui.BarcodeScanning.Zebra.ScannerConfig? scannerConfig = null);
 
+    public static void AddCameraScanner(this IServiceCollection services, Kodys.Maui.BarcodeScanning.Camera.CamerScannerOptions? scannerOptions = null)
+        => AddCameraScannerPartial(services, scannerOptions);
+    static partial void AddCameraScannerPartial(IServiceCollection services, Kodys.Maui.BarcodeScanning.Camera.CamerScannerOptions? scannerOptions = null);
+
     public static void AddScanner(this IServiceCollection services)
         => AddScannerPartial(services);
     static partial void AddScannerPartial(IServiceCollection services);

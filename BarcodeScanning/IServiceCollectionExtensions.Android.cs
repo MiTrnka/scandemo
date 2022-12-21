@@ -5,6 +5,7 @@ using Kodys.Maui.BarcodeScanning.Honeywell;
 using Kodys.Maui.BarcodeScanning.Zebra.Android;
 using Kodys.Maui.BarcodeScanning.Zebra;
 using Microsoft.Extensions.Logging;
+using Kodys.Maui.BarcodeScanning.Camera;
 
 namespace Kodys.Maui.BarcodeScanning;
 
@@ -30,6 +31,15 @@ public static partial class IServiceCollectionExtensions
         });
     }
 
+    static partial void AddCameraScannerPartial(IServiceCollection services, CamerScannerOptions? scannerOptions)
+    {
+        services.AddSingleton<IScannerService>(serviceProvider =>
+        {
+            var logger = serviceProvider.GetService<ILogger>();
+            return new CameraScannerService(scannerOptions, logger);
+        });
+    }
+
     static partial void AddScannerPartial(IServiceCollection services)
     {
         services.AddSingleton<IScannerService>(serviceProvider =>
@@ -48,8 +58,7 @@ public static partial class IServiceCollectionExtensions
             }
             else
             {
-                // TODO: Return ZXing
-                throw new NotImplementedException();
+                return new CameraScannerService(logger: logger);
             }
         });
     }
