@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:gv="clr-namespace:BarcodeScanner.Mobile.Maui;assembly=BarcodeScanner.Mobile.Maui"
+             x:Class="Kodys.Maui.BarcodeScanning.Demo.MainPage">
+
+    <Grid HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <!--<Button x:Name="FlashlightButton" Grid.Row="0" Text="Flashlight" BackgroundColor="#0075FF" TextColor="White" Clicked="FlashlightButton_Clicked" HorizontalOptions="EndAndExpand"
+                        CornerRadius="0"/>-->
+        <!--Fill the screen with CameraView-->
+        <!--<gv:CameraView HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand" Grid.Row="1"
+                           TorchOn="False" VibrationOnDetected="False" IsScanning="True" CaptureQuality="High" x:Name="Camera"/>-->
+        <!--Customized Size-->
+        <!--<Label Text="Scan QRCode" FontSize="Medium" HorizontalOptions="FillAndExpand" HorizontalTextAlignment="Center" Grid.Row="2"
+                   TextColor="Red"/>-->
+        <Button  Grid.Row="0" Text="TEST" BackgroundColor="#0075FF" TextColor="White" Clicked="Test_command"/>
+    </Grid>
+</ContentPage>
