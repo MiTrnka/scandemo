@@ -1,5 +1,6 @@
 ﻿using Honeywell.AIDC.CrossPlatform;
 using Microsoft.Extensions.Logging;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Kodys.Maui.BarcodeScanning.Honeywell;
 
@@ -59,7 +60,14 @@ internal class HoneywellScannerService : IScannerService
 
     private void MBarcodeReader_BarcodeDataReady(object? sender, BarcodeDataArgs e)
     {
-        BarcodeScannedEventHandler?.Invoke(null, new Barcode(e.Data));
+        if (MainThread.IsMainThread)
+        {
+            BarcodeScannedEventHandler?.Invoke(null, new Barcode(e.Data, type: e.SymbologyName));
+        }
+        else
+        {
+            MainThread.BeginInvokeOnMainThread(() => { BarcodeScannedEventHandler?.Invoke(null, new Barcode(e.Data, type: e.SymbologyName)); });
+        }
     }
 
     public async Task OpenReaderAsync()
