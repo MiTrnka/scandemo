@@ -22,7 +22,7 @@ internal static partial class IServiceCollectionExtensions
         });
     }
 
-    static partial void AddScannerPartial(IServiceCollection services, Action<IScannerService> addMauiHandler)
+    static partial void AddScannerPartial(IServiceCollection services)
     {
         AddCameraScannerPartial(services, null);
     }

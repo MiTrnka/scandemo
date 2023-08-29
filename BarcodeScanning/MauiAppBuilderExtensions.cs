@@ -35,19 +35,22 @@ public static class MauiAppBuilderExtensions
 
     public static MauiAppBuilder AddScanner(this MauiAppBuilder builder)
     {
-        var addMauiHandler = new Action<IScannerService>((scanner) =>
+#if ANDROID
+        if (!IServiceCollectionExtensions.IsDatawedgeInstaled() && !IServiceCollectionExtensions.IsHoneywellTerminal())
         {
-#if IOS || ANDROID
-            if (scanner is CameraScannerService)
+            builder.ConfigureMauiHandlers(handlers =>
             {
-                builder.ConfigureMauiHandlers(handlers =>
-                {
-                    handlers.AddBarcodeScannerHandler();
-                });
-            }
+                handlers.AddBarcodeScannerHandler();
+            });
+        }
 #endif
+#if IOS
+        builder.ConfigureMauiHandlers(handlers =>
+        {
+            handlers.AddBarcodeScannerHandler();
         });
-        builder.Services.AddScanner(addMauiHandler);
+#endif
+        builder.Services.AddScanner();
         return builder;
     }
 }

@@ -40,7 +40,7 @@ internal static partial class IServiceCollectionExtensions
         });
     }
 
-    static partial void AddScannerPartial(IServiceCollection services, Action<IScannerService> addMauiHandler)
+    static partial void AddScannerPartial(IServiceCollection services)
     {
         services.AddSingleton<IScannerService>(serviceProvider =>
         {
@@ -58,17 +58,17 @@ internal static partial class IServiceCollectionExtensions
             {
                 scannerService = new CameraScannerService(logger: logger);
             }
-            addMauiHandler?.Invoke(scannerService);
+            //addMauiHandler?.Invoke(scannerService);
             return scannerService;
         });
     }
 
-    private static bool IsHoneywellTerminal()
+    internal static bool IsHoneywellTerminal()
     {
         return Build.Manufacturer == "Honeywell";
     }
 
-    private static bool IsDatawedgeInstaled()
+    internal static bool IsDatawedgeInstaled()
     {
         var installedApplications = Platform.AppContext.PackageManager?.GetInstalledApplications(PackageInfoFlags.MetaData).Select(p => p.PackageName) ?? new List<string>();
         return installedApplications.Any(app => app?.Contains("datawedge") ?? false);
