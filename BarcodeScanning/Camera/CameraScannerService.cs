@@ -43,7 +43,7 @@ namespace Kodys.Maui.BarcodeScanning.Camera
                 try
                 {
 #if ANDROID
-                    if (!await BarcodeScanner.Mobile.Maui.Methods.AskForRequiredPermission()) return;
+                    if (!await BarcodeScanner.Mobile.Methods.AskForRequiredPermission()) return;
 #endif
                     CameraModalViewModel viewModel = new();
                     viewModel.BarcodeScannedEventHandler += async (sender, barcode) =>

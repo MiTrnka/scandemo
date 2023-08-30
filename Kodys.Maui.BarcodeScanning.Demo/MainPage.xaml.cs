@@ -1,10 +1,10 @@
-﻿using BarcodeScanner.Mobile.Core;
+﻿using BarcodeScanner.Mobile;
 
 namespace Kodys.Maui.BarcodeScanning.Demo
 {
     public partial class MainPage : ContentPage
     {
-        IScannerService scannerService;
+        readonly IScannerService scannerService;
         public string Text { get; set; }
         public MainPage()
         {
@@ -25,7 +25,7 @@ namespace Kodys.Maui.BarcodeScanning.Demo
 
         private async void Test_command(object sender, EventArgs e)
         {
-            if (await BarcodeScanner.Mobile.Maui.Methods.AskForRequiredPermission())
+            if (await Methods.AskForRequiredPermission())
             {
                 scannerService.EnableScanner();
                 scannerService.SoftwareTrigger(true);

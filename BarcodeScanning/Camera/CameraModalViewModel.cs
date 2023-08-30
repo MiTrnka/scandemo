@@ -1,5 +1,5 @@
 ﻿#if IOS || ANDROID
-using BarcodeScanner.Mobile.Core;
+using BarcodeScanner.Mobile;
 #endif
 using Kodys.Maui.CommonUtils;
 using System.Collections.ObjectModel;
@@ -25,7 +25,7 @@ public partial class CameraModalViewModel : BindableBase
         OnDetectedCommand = new Command<OnDetectedEventArg>((e) =>
         {
             var barcodes = e.BarcodeResults
-                .OrderBy(b => b.BoundingBox.Y)
+                .OrderBy(b => b.CornerPoints.First().Y)
                 .Select(b => new Barcode(b.DisplayValue, b.RawValue, b.BarcodeType.ToString()))
                 .ToList();
             var barcode = barcodes.FirstOrDefault();

@@ -1,5 +1,5 @@
 ﻿#if IOS || ANDROID
-using BarcodeScanner.Mobile.Maui;
+using BarcodeScanner.Mobile;
 using Kodys.Maui.BarcodeScanning.Camera;
 using Microsoft.Extensions.DependencyInjection;
 using System.Linq;

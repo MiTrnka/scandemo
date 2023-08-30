@@ -1,5 +1,5 @@
 ﻿#if IOS || ANDROID
-using BarcodeScanner.Mobile.Maui;
+using BarcodeScanner.Mobile;
 using Microsoft.Maui.Controls;
 using System.Linq;
 #endif
@@ -21,7 +21,7 @@ public partial class CameraModalPage : ContentPage
         {
             OnDetectedCommand = viewModel.OnDetectedCommand,
             VibrationOnDetected = false,
-            CaptureQuality = BarcodeScanner.Mobile.Core.CaptureQuality.High,
+            CaptureQuality = BarcodeScanner.Mobile.CaptureQuality.High,
             
         };
         camera.SetBinding(CameraView.TorchOnProperty, nameof(CameraModalViewModel.TorchOn));
