@@ -14,17 +14,29 @@ public abstract class ScannerViewModel : BindableBase
         Logger = logger;
     }
 
-    internal void OnDisappearing(object? sender, EventArgs e)
-    {
-        ScannerService.BarcodeScannedEventHandler -= ScannerService_BarcodeScannedEventHandler;
-        ScannerService.DisableScanner();
-    }
-
-    internal void OnAppearing(object? sender, EventArgs e)
+    internal void OnNavigatedTo(object? sender, NavigatedToEventArgs e)
     {
         ScannerService.BarcodeScannedEventHandler += ScannerService_BarcodeScannedEventHandler;
         if (IsScannerInitialStateAttributeSet())
             ScannerService.EnableScanner();
+        NavigatedTo();
+    }
+
+    internal void OnNavigatedFrom(object? sender, NavigatedFromEventArgs e)
+    {
+        NavigatedFrom();
+        ScannerService.BarcodeScannedEventHandler -= ScannerService_BarcodeScannedEventHandler;
+        ScannerService.DisableScanner();
+    }
+
+    protected virtual void NavigatedTo()
+    {
+
+    }
+
+    protected virtual void NavigatedFrom()
+    {
+
     }
 
     private void ScannerService_BarcodeScannedEventHandler(object? _, Barcode barcode)

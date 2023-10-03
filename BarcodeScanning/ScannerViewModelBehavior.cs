@@ -10,14 +10,14 @@ internal class ScannerViewModelBehavior : Behavior<Page>
     protected override void OnAttachedTo(Page bindable)
     {
         base.OnAttachedTo(bindable);
-        bindable.Appearing += _viewMode.OnAppearing;
-        bindable.Disappearing += _viewMode.OnDisappearing;
+        bindable.NavigatedTo += _viewMode.OnNavigatedTo;
+        bindable.NavigatedFrom += _viewMode.OnNavigatedFrom;
     }
 
     protected override void OnDetachingFrom(Page bindable)
     {
         base.OnDetachingFrom(bindable);
-        bindable.Appearing -= _viewMode.OnAppearing;
-        bindable.Disappearing -= _viewMode.OnDisappearing;
+        bindable.NavigatedTo -= _viewMode.OnNavigatedTo;
+        bindable.NavigatedFrom -= _viewMode.OnNavigatedFrom;
     }
 }
