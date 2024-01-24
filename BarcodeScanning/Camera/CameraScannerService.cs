@@ -1,7 +1,4 @@
 ﻿using Microsoft.Extensions.Logging;
-#if ANDROID
-using BarcodeScanner.Mobile.Maui;
-#endif
 
 namespace Kodys.Maui.BarcodeScanning.Camera
 {

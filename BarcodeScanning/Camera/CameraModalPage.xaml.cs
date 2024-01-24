@@ -1,10 +1,4 @@
-﻿#if IOS || ANDROID
-using BarcodeScanner.Mobile;
-using Microsoft.Maui.Controls;
-using System.Linq;
-#endif
-
-namespace Kodys.Maui.BarcodeScanning.Camera;
+﻿namespace Kodys.Maui.BarcodeScanning.Camera;
 
 
 public partial class CameraModalPage : ContentPage
@@ -16,18 +10,5 @@ public partial class CameraModalPage : ContentPage
     public CameraModalPage(CameraModalViewModel viewModel) : this()
     {
         BindingContext = viewModel;
-#if IOS || ANDROID
-        CameraView camera = new()
-        {
-            OnDetectedCommand = viewModel.OnDetectedCommand,
-            VibrationOnDetected = false,
-            CaptureQuality = BarcodeScanner.Mobile.CaptureQuality.High,
-            
-        };
-        camera.SetBinding(CameraView.TorchOnProperty, nameof(CameraModalViewModel.TorchOn));
-        camera.SetBinding(CameraView.IsScanningProperty, nameof(CameraModalViewModel.IsScanning));
-
-        MainGrid.Add(camera);
-#endif
     }
 }
