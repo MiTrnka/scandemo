@@ -1,5 +1,4 @@
-﻿using BarcodeScanner.Mobile.Maui;
-using Microsoft.Extensions.DependencyInjection;
+﻿using BarcodeScanner.Mobile;
 using Microsoft.Extensions.Logging;
 
 namespace Kodys.Maui.BarcodeScanning.Demo
@@ -16,7 +15,12 @@ namespace Kodys.Maui.BarcodeScanning.Demo
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 })
+                .ConfigureMauiHandlers(handlers =>
+                {
+                    handlers.AddBarcodeScannerHandler();
+                })
                 .AddCameraScanner();
+                //.AddScanner();
             builder.Services.AddTransient<MainPage>();
 #if DEBUG
             builder.Logging.AddDebug();
