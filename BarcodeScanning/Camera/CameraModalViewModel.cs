@@ -2,7 +2,6 @@
 using BarcodeScanner.Mobile;
 #endif
 using Kodys.Maui.CommonUtils;
-using System.Collections.ObjectModel;
 using System.Windows.Input;
 
 namespace Kodys.Maui.BarcodeScanning.Camera;
