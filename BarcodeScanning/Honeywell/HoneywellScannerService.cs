@@ -4,7 +4,7 @@ using Microsoft.Maui.ApplicationModel;
 
 namespace Kodys.Maui.BarcodeScanning.Honeywell;
 
-internal class HoneywellScannerService : IScannerService
+public class HoneywellScannerService : IScannerService
 {
     private readonly ILogger? logger;
     private BarcodeReader? mReader = default;

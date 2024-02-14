@@ -2,7 +2,7 @@
 
 namespace Kodys.Maui.BarcodeScanning.Camera
 {
-    internal class CameraScannerService : IScannerService
+    public class CameraScannerService : IScannerService
     {
         private bool scannerEnabled;
         private readonly CamerScannerOptions? scannerOptions;
