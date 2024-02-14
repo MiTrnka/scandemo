@@ -14,8 +14,8 @@ public partial class CameraModalViewModel : BindableBase
     public bool TorchOn { get => torchOn; set => SetProperty(ref torchOn, value); }
     private bool isScanning;
     public bool IsScanning { get => isScanning; set => SetProperty(ref isScanning, value); }
-    public ICommand TorchOnCommand { get; private set; }
-    public ICommand OnDetectedCommand { get; private set; }
+    public ICommand TorchOnCommand { get; set; }
+    public ICommand OnDetectedCommand { get; set; }
 
     public CameraModalViewModel()
     {
