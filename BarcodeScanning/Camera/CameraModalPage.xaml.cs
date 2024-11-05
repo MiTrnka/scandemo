@@ -18,8 +18,7 @@ public partial class CameraModalPage : ContentPage
         {
             OnDetectedCommand = viewModel.OnDetectedCommand,
             VibrationOnDetected = false,
-            CaptureQuality = BarcodeScanner.Mobile.CaptureQuality.High,
-
+            CaptureQuality = BarcodeScanner.Mobile.CaptureQuality.Default,
         };
         camera.SetBinding(CameraView.TorchOnProperty, nameof(CameraModalViewModel.TorchOn));
         camera.SetBinding(CameraView.IsScanningProperty, nameof(CameraModalViewModel.IsScanning));
