@@ -102,7 +102,15 @@ public class ZebraScannerService : IScannerService
     {
         var filter = new IntentFilter(DatawedgeKey.INTENT_ACTION_BARCODE_RECEIVED);
         filter.AddCategory(DatawedgeKey.BROADCAST_INTENT_CATEGORY);
-        context.RegisterReceiver(scannerBroadcastReceiver, filter);
+
+        if (Build.VERSION.SdkInt >= BuildVersionCodes.Tiramisu)
+        {
+            context.RegisterReceiver(scannerBroadcastReceiver, filter, ReceiverFlags.Exported);
+        }
+        else
+        {
+            context.RegisterReceiver(scannerBroadcastReceiver, filter);
+        }
     }
 
     public void DisableScanner() => ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_DISABLE);
