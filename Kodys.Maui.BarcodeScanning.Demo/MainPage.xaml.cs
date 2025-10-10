@@ -23,12 +23,20 @@ namespace Kodys.Maui.BarcodeScanning.Demo
             BarcodeLabel.Text = e.Data;
         }
 
-        private async void Test_command(object sender, EventArgs e)
+        private async void Enable_command(object sender, EventArgs e)
         {
             if (await Methods.AskForRequiredPermission())
             {
                 scannerService.EnableScanner();
                 scannerService.SoftwareTrigger(true);
+            }
+        }
+
+        private async void Disable_command(object sender, EventArgs e)
+        {
+            if (await Methods.AskForRequiredPermission())
+            {
+                scannerService.DisableScanner();
             }
         }
     }

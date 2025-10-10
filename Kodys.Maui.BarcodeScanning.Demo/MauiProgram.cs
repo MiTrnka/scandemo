@@ -19,8 +19,8 @@ namespace Kodys.Maui.BarcodeScanning.Demo
                 {
                     handlers.AddBarcodeScannerHandler();
                 })
-                .AddCameraScanner();
-                //.AddScanner();
+                //.AddCameraScanner();
+                .AddScanner();
             builder.Services.AddTransient<MainPage>();
 #if DEBUG
             builder.Logging.AddDebug();

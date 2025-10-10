@@ -18,13 +18,13 @@ namespace Kodys.Maui.BarcodeScanning.Camera
             this.logger = logger;
         }
 
-        public void DisableScanner()
+        public void DisableScanner(bool forceEnable = false)
         {
             scannerEnabled = false;
             logger?.LogDebug("Scanner disabled");
         }
 
-        public void EnableScanner()
+        public void EnableScanner(bool forceEnable = false)
         {
             scannerEnabled = true;
             logger?.LogDebug("Scanner enabled");

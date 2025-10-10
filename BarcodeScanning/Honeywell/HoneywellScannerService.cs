@@ -105,12 +105,12 @@ public class HoneywellScannerService : IScannerService
         }
     }
 
-    public void DisableScanner()
+    public void DisableScanner(bool forceEnable = false)
     {
         // Honeywell did NOT provide disabling scanner
     }
 
-    public void EnableScanner()
+    public void EnableScanner(bool forceEnable = false)
     {
         // Honeywell did NOT provide enabling scanner
     }

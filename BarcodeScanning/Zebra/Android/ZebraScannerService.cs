@@ -9,6 +9,9 @@ public class ZebraScannerService : IScannerService
 {
     private string TAG => GetType().FullName!;
 
+    private string ScannerStatus { get; set; }
+    private bool IsSuspended { get; set; }
+
     public bool IsHardwareScanner => true;
 
     private readonly Context context;
@@ -16,6 +19,7 @@ public class ZebraScannerService : IScannerService
     private readonly ScannerConfig scannerConfig;
     private ScannerBroadcastReceiver scannerBroadcastReceiver;
     public event EventHandler<Barcode> BarcodeScannedEventHandler;
+
     public ZebraScannerService(Context context, ScannerConfig scannerConfig, ILogger? logger)
     {
         this.context = context;
@@ -27,7 +31,11 @@ public class ZebraScannerService : IScannerService
             this.logger?.LogDebug($"Broadcast receiver get code '{barcode}'");
             BarcodeScannedEventHandler?.Invoke(sender, barcode);
         };
+
+        scannerBroadcastReceiver.ScannerStatusChanged += ScannerBroadcastReceiver_ScannerStatusChanged;
+
         CreateProfile(this.scannerConfig);
+        RegisterToReceiveScannerNotifications();
         ReqisterBroadcastReceiver();
         DisableScanner();
     }
@@ -100,14 +108,52 @@ public class ZebraScannerService : IScannerService
 
     private void ReqisterBroadcastReceiver()
     {
-        var filter = new IntentFilter(DatawedgeKey.INTENT_ACTION_BARCODE_RECEIVED);
-        filter.AddCategory(DatawedgeKey.BROADCAST_INTENT_CATEGORY);
+        var filter = new IntentFilter();
+        filter.AddCategory(Intent.CategoryDefault);
+        filter.AddAction(DatawedgeKey.INTENT_ACTION_NOTIFICATION);
+        filter.AddAction(DatawedgeKey.INTENT_ACTION_BARCODE_RECEIVED);
         context.RegisterReceiver(scannerBroadcastReceiver, filter);
     }
 
-    public void DisableScanner() => ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_DISABLE);
+    /// <summary>
+    /// If Scanner state is SCANNING or WAITING, scanner is suspended, else scanner is diabled, which can lead to longer enable time
+    /// </summary>
+    /// <param name="forceDisable">Forces scanner disable</param>
+    public void DisableScanner(bool forceDisable = false)
+    {
+        if (ScannerStatus == DatawedgeKey.SCANNER_STATUS_WAITING || ScannerStatus == DatawedgeKey.SCANNER_STATUS_SCANNING)
+        {
+            IsSuspended = true;
+            ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_SUSPEND);
+        }
+        else 
+        {
+            ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_DISABLE);
+        }
+    }
 
-    public void EnableScanner() => ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_ENABLE);
+    /// <summary>
+    /// Resumes scanner, if scanner is suspended, otherwise enables scanner, which can lead to longer enable time
+    /// </summary>
+    /// <param name="forceEnable">Forces scanner enable</param>
+    public void EnableScanner(bool forceEnable = false)
+    {
+        try
+        {
+            if (IsSuspended || ScannerStatus == DatawedgeKey.SCANNER_STATUS_IDLE)
+            {
+                ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_RESUME);
+            }
+            else
+            {
+                ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_ENABLE);
+            }
+        }
+        finally 
+        {
+            IsSuspended = false;
+        }
+    }
 
     // Possible values:
     //   IntentActionKey.SCANNER_PLUGIN_ENABLE
@@ -296,19 +342,40 @@ public class ZebraScannerService : IScannerService
         #endregion
     }
 
+
+    private void RegisterToReceiveScannerNotifications()
+    {
+        Bundle extras = new Bundle();
+        extras.PutString(DatawedgeKey.EXTRA_APPLICATION_NAME, context.PackageName); //  The package name of this application
+        extras.PutString(DatawedgeKey.EXTRA_NOTIFICATION_TYPE_FULL, DatawedgeKey.NOTIFICATION_TYPE_SCANNER_STATUS);  //  Register for changes to scanner status.
+        SendIntentWithExtra(DatawedgeKey.ACTION_DATAWEDGE_FROM_6_2, DatawedgeKey.INTENT_ACTION_REGISTER_FOR_NOTIFICATION, extras);
+    }
+
+    private void ScannerBroadcastReceiver_ScannerStatusChanged(object? sender, ScannerStatus e)
+    {
+        ScannerStatus = e.Status;
+    }
+
     private void SendIntentWithExtra(string action, string extraKey, Bundle extras, string package = null)
     {
-        var intent = new Intent();
-        intent.SetAction(action);
-
-
-        if (!string.IsNullOrEmpty(package))
+        try
         {
-            intent.SetPackage(package);
-        }
+            var intent = new Intent();
+            intent.SetAction(action);
 
-        intent.PutExtra(extraKey, extras);
-        context.SendBroadcast(intent);
+
+            if (!string.IsNullOrEmpty(package))
+            {
+                intent.SetPackage(package);
+            }
+
+            intent.PutExtra(extraKey, extras);
+            context.SendBroadcast(intent);
+        }
+        catch(Exception ex) 
+        {
+        
+        }
     }
 
     private void SendIntentWithExtra(string action, string extraKey, string extraValue, string package = null)
