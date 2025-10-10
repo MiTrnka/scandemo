@@ -22,6 +22,7 @@ internal static class DatawedgeKey
     public const string EXTRA_NOTIFICATION_TYPE_FULL = "com.symbol.datawedge.api.NOTIFICATION_TYPE";
     public const string EXTRA_NOTIFICATION_TYPE = "NOTIFICATION_TYPE";
     public const string NOTIFICATION_TYPE_SCANNER_STATUS = "SCANNER_STATUS";
+    public const string EXTRA_STATUS = "STATUS";
     public const string DEFAULT_PROFILE_NAME = "Kodys_BarcodeScanning";
 
     public const string SCANNER_STATUS_WAITING = "WAITING";

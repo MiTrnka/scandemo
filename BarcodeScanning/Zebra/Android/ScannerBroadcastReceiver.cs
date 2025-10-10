@@ -25,11 +25,11 @@ internal class ScannerBroadcastReceiver : BroadcastReceiver
         else if (intent.Action?.Equals(DatawedgeKey.INTENT_ACTION_NOTIFICATION) ?? false && intent.HasExtra(DatawedgeKey.EXTRA_NOTIFICATION)) 
         {
             var extras = intent.GetBundleExtra(DatawedgeKey.EXTRA_NOTIFICATION);
-            var notificationType = extras?.GetString("NOTIFICATION_TYPE");
+            var notificationType = extras?.GetString(DatawedgeKey.EXTRA_NOTIFICATION_TYPE);
 
             if (notificationType != null && notificationType == DatawedgeKey.NOTIFICATION_TYPE_SCANNER_STATUS) 
             {
-                var scannerStatus = extras?.GetString("STATUS");
+                var scannerStatus = extras?.GetString(DatawedgeKey.EXTRA_STATUS);
 
                 if (scannerStatus != null)
                 {
