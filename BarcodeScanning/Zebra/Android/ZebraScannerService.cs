@@ -112,7 +112,15 @@ public class ZebraScannerService : IScannerService
         filter.AddCategory(Intent.CategoryDefault);
         filter.AddAction(DatawedgeKey.INTENT_ACTION_NOTIFICATION);
         filter.AddAction(DatawedgeKey.INTENT_ACTION_BARCODE_RECEIVED);
-        context.RegisterReceiver(scannerBroadcastReceiver, filter);
+
+        if (Build.VERSION.SdkInt >= BuildVersionCodes.Tiramisu)
+        {
+            context.RegisterReceiver(scannerBroadcastReceiver, filter, ReceiverFlags.Exported);
+        }
+        else
+        {
+            context.RegisterReceiver(scannerBroadcastReceiver, filter);
+        }
     }
 
     /// <summary>
