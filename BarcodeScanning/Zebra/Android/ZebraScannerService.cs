@@ -174,7 +174,7 @@ public class ZebraScannerService : IScannerService
         var dwIntent = new Intent();
         dwIntent.SetAction(DatawedgeKey.ACTION_DATAWEDGE_FROM_6_2);
         dwIntent.PutExtra(IntentActionKey.INTENT_ACTION_DATAWEDGE_SCANNER_PLUGIN, newStatus);
-        context.SendBroadcast(dwIntent);
+        context.SendOrderedBroadcast(dwIntent, null);
     }
 
     public void SoftwareTrigger(bool on)
@@ -378,7 +378,7 @@ public class ZebraScannerService : IScannerService
             }
 
             intent.PutExtra(extraKey, extras);
-            context.SendBroadcast(intent);
+            context.SendOrderedBroadcast(intent, null);
         }
         catch(Exception ex) 
         {
@@ -397,6 +397,6 @@ public class ZebraScannerService : IScannerService
         }
 
         intent.PutExtra(extraKey, extraValue);
-        context.SendBroadcast(intent);
+        context.SendOrderedBroadcast(intent, null);
     }
 }
