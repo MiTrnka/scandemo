@@ -6,6 +6,8 @@ namespace Kodys.Maui.BarcodeScanning.Honeywell;
 
 public class HoneywellScannerService : IScannerService
 {
+    public string ScannerStatus { get; set; }
+
     private readonly ILogger? logger;
     private BarcodeReader? mReader = default;
     private readonly Dictionary<string, object> settings;
