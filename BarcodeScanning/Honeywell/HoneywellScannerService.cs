@@ -11,6 +11,7 @@ public class HoneywellScannerService : IScannerService
     private readonly Dictionary<string, object> settings;
     private string TAG => GetType().FullName!;
     public event EventHandler<Barcode>? BarcodeScannedEventHandler;
+    public event EventHandler<string>? ScannerStatusChangedEventHandler;
 
     public HoneywellScannerService(ILogger logger) : this(logger, null)
     {

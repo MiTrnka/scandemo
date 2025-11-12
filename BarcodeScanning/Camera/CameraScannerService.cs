@@ -11,6 +11,7 @@ namespace Kodys.Maui.BarcodeScanning.Camera
         public bool IsHardwareScanner => false;
 
         public event EventHandler<Barcode>? BarcodeScannedEventHandler;
+        public event EventHandler<string>? ScannerStatusChangedEventHandler;
 
         public CameraScannerService(CamerScannerOptions? scannerOptions = null, ILogger? logger = null)
         {

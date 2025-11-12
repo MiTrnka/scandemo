@@ -1,4 +1,5 @@
-﻿using Android.Content;
+﻿using Android.App;
+using Android.Content;
 using Android.Content.PM;
 using Android.OS;
 using Microsoft.Extensions.Logging;
@@ -9,8 +10,8 @@ public class ZebraScannerService : IScannerService
 {
     private string TAG => GetType().FullName!;
 
-    private string ScannerStatus { get; set; }
-    private bool IsSuspended { get; set; }
+    public string ScannerStatus { get; set; }
+    //private bool IsSuspended { get; set; }
 
     public bool IsHardwareScanner => true;
 
@@ -18,7 +19,9 @@ public class ZebraScannerService : IScannerService
     private readonly ILogger? logger;
     private readonly ScannerConfig scannerConfig;
     private ScannerBroadcastReceiver scannerBroadcastReceiver;
+    ScannerStatusChangedResultBroadcastReceiver statusBroadcastReceiver;
     public event EventHandler<Barcode> BarcodeScannedEventHandler;
+    public event EventHandler<string> ScannerStatusChangedEventHandler;
 
     public ZebraScannerService(Context context, ScannerConfig scannerConfig, ILogger? logger)
     {
@@ -34,8 +37,11 @@ public class ZebraScannerService : IScannerService
 
         scannerBroadcastReceiver.ScannerStatusChanged += ScannerBroadcastReceiver_ScannerStatusChanged;
 
+        statusBroadcastReceiver = new ScannerStatusChangedResultBroadcastReceiver();
+
         CreateProfile(this.scannerConfig);
         RegisterToReceiveScannerNotifications();
+        ReqisterScannerStatusChangedResultReceiver();
         ReqisterBroadcastReceiver();
         DisableScanner();
     }
@@ -123,21 +129,42 @@ public class ZebraScannerService : IScannerService
         }
     }
 
+
+    private void ReqisterScannerStatusChangedResultReceiver()
+    {
+        var filter = new IntentFilter();
+        filter.AddCategory(Intent.CategoryDefault);
+        filter.AddAction("com.symbol.datawedge.api.RESULT_ACTION");
+
+        if (Build.VERSION.SdkInt >= BuildVersionCodes.Tiramisu)
+        {
+            context.RegisterReceiver(statusBroadcastReceiver, filter, ReceiverFlags.Exported);
+        }
+        else
+        {
+            context.RegisterReceiver(statusBroadcastReceiver, filter);
+        }
+    }
+
     /// <summary>
     /// If Scanner state is SCANNING or WAITING, scanner is suspended, else scanner is diabled, which can lead to longer enable time
     /// </summary>
     /// <param name="forceDisable">Forces scanner disable</param>
     public void DisableScanner(bool forceDisable = false)
     {
-        if (ScannerStatus == DatawedgeKey.SCANNER_STATUS_WAITING || ScannerStatus == DatawedgeKey.SCANNER_STATUS_SCANNING)
-        {
-            IsSuspended = true;
-            ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_SUSPEND);
-        }
-        else 
-        {
-            ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_DISABLE);
-        }
+        //if (!forceDisable && (ScannerStatus == DatawedgeKey.SCANNER_STATUS_WAITING 
+        //    || ScannerStatus == DatawedgeKey.SCANNER_STATUS_SCANNING))
+        //{
+        //    IsSuspended = true;
+        //    ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_SUSPEND);
+        //}
+        //else 
+        //{
+        //    if (ScannerStatus != DatawedgeKey.SCANNER_STATUS_IDLE || forceDisable)
+        //    {
+                ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_DISABLE);
+        //    }
+        //}
     }
 
     /// <summary>
@@ -146,21 +173,21 @@ public class ZebraScannerService : IScannerService
     /// <param name="forceEnable">Forces scanner enable</param>
     public void EnableScanner(bool forceEnable = false)
     {
-        try
-        {
-            if (IsSuspended || ScannerStatus == DatawedgeKey.SCANNER_STATUS_IDLE)
-            {
-                ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_RESUME);
-            }
-            else
-            {
+        //try
+        //{
+        //    if (ScannerStatus == DatawedgeKey.SCANNER_STATUS_IDLE)
+        //    {
+        //        ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_RESUME);
+        //    }
+        //    else
+        //    {
                 ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_ENABLE);
-            }
-        }
-        finally 
-        {
-            IsSuspended = false;
-        }
+        //    }
+        //}
+        //finally 
+        //{
+        //    IsSuspended = false;
+        //}
     }
 
     // Possible values:
@@ -174,6 +201,8 @@ public class ZebraScannerService : IScannerService
         var dwIntent = new Intent();
         dwIntent.SetAction(DatawedgeKey.ACTION_DATAWEDGE_FROM_6_2);
         dwIntent.PutExtra(IntentActionKey.INTENT_ACTION_DATAWEDGE_SCANNER_PLUGIN, newStatus);
+        dwIntent.PutExtra("SEND_RESULT", "true");
+        dwIntent.PutExtra("COMMAND_IDENTIFIER", "KODYS_SCANNER");
         context.SendOrderedBroadcast(dwIntent, null);
     }
 
@@ -362,6 +391,7 @@ public class ZebraScannerService : IScannerService
     private void ScannerBroadcastReceiver_ScannerStatusChanged(object? sender, ScannerStatus e)
     {
         ScannerStatus = e.Status;
+        ScannerStatusChangedEventHandler(this, ScannerStatus);
     }
 
     private void SendIntentWithExtra(string action, string extraKey, Bundle extras, string package = null)

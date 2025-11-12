@@ -4,7 +4,8 @@ namespace Kodys.Maui.BarcodeScanning.Demo
 {
     public partial class MainPage : ContentPage
     {
-        readonly IScannerService scannerService;
+        readonly IScannerService scannerService; 
+        public string Status { get; set; }
         public string Text { get; set; }
         public MainPage()
         {
@@ -15,12 +16,18 @@ namespace Kodys.Maui.BarcodeScanning.Demo
         {
             this.scannerService = scannerService;
             scannerService.BarcodeScannedEventHandler += ScannerService_BarcodeScannedEventHandler;
+            scannerService.ScannerStatusChangedEventHandler += ScannerService_ScannerStatusChangedEventHandler;
             BarcodeLabel.Text = "START";
+        }
+
+        private void ScannerService_ScannerStatusChangedEventHandler(object sender, string e)
+        {
+            StatusLabel.Text = e;
         }
 
         private void ScannerService_BarcodeScannedEventHandler(object sender, Barcode e)
         {
-            BarcodeLabel.Text = e.Data;
+            BarcodeLabel.Text = e.Data + '\n' + BarcodeLabel.Text;
         }
 
         private async void Enable_command(object sender, EventArgs e)
@@ -28,7 +35,7 @@ namespace Kodys.Maui.BarcodeScanning.Demo
             if (await Methods.AskForRequiredPermission())
             {
                 scannerService.EnableScanner();
-                scannerService.SoftwareTrigger(true);
+                //scannerService.SoftwareTrigger(true);
             }
         }
 

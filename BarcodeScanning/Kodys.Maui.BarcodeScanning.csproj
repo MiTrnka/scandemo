@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net8.0;net8.0-android</TargetFrameworks>
+		<TargetFrameworks>net9.0-android</TargetFrameworks>
 		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
 		<!-- <TargetFrameworks>$(TargetFrameworks);net8.0-tizen</TargetFrameworks> -->
 		<UseMaui>true</UseMaui>
@@ -10,12 +10,12 @@
 		<Nullable>enable</Nullable>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">11.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">23.0</SupportedOSPlatformVersion>
 		<CheckEolWorkloads>false</CheckEolWorkloads>
 	</PropertyGroup>
 
 	<!-- Android -->
-	<ItemGroup Condition="$(TargetFramework.StartsWith('net8.0-android')) != true">
+	<ItemGroup Condition="$(TargetFramework.StartsWith('net9.0-android')) != true">
 		<Compile Remove="**\**\*.Android.cs" />
 		<None Include="**\**\*.Android.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
 		<Compile Remove="**\Android\**\*.cs" />
@@ -29,7 +29,7 @@
 	</ItemGroup>
 
 	<!-- iOS -->
-	<ItemGroup Condition="$(TargetFramework.StartsWith('net8.0-ios')) != true">
+	<ItemGroup Condition="$(TargetFramework.StartsWith('net9.0-ios')) != true">
 		<Compile Remove="**\**\*.iOS.cs" />
 		<None Include="**\**\*.iOS.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
 		<Compile Remove="**\iOS\**\*.cs" />
@@ -43,15 +43,17 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <PackageReference Include="BarcodeScanner.Mobile.Maui" Version="8.0.40.1" />
+	  <PackageReference Include="BarcodeScanner.Mobile.Maui" Version="9.0.1" />
 	  <PackageReference Include="Honeywell.BarcodeReader" Version="1.35.0.44" />
 	  <PackageReference Include="Kodys.Maui.CommonUtils" Version="2024.1.24.1" />
 	  <PackageReference Include="Xamarin.Firebase.iOS.Core" Version="8.10.0.3" />
-	  <PackageReference Include="Microsoft.Maui.Controls" Version="8.0.100" />
-	  <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="8.0.100" />
+	  <PackageReference Include="Microsoft.Maui.Controls" Version="9.0.120" />
+	  <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.120" />
+		
+	  <PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.8.9" />
 	</ItemGroup>
 
-	<ItemGroup Condition="'$(TargetFramework)' == 'net8.0-ios'">
+	<ItemGroup Condition="'$(TargetFramework)' == 'net9.0-ios'">
 	</ItemGroup>
 
 </Project>
