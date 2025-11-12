@@ -391,7 +391,7 @@ public class ZebraScannerService : IScannerService
     private void ScannerBroadcastReceiver_ScannerStatusChanged(object? sender, ScannerStatus e)
     {
         ScannerStatus = e.Status;
-        ScannerStatusChangedEventHandler(this, ScannerStatus);
+        ScannerStatusChangedEventHandler?.Invoke(this, ScannerStatus);
     }
 
     private void SendIntentWithExtra(string action, string extraKey, Bundle extras, string package = null)
