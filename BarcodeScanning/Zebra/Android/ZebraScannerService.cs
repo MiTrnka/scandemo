@@ -152,19 +152,19 @@ public class ZebraScannerService : IScannerService
     /// <param name="forceDisable">Forces scanner disable</param>
     public void DisableScanner(bool forceDisable = false)
     {
-        if (!forceDisable && (ScannerStatus == DatawedgeKey.SCANNER_STATUS_WAITING
-            || ScannerStatus == DatawedgeKey.SCANNER_STATUS_SCANNING))
-        {
-            IsSuspended = true;
-            ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_SUSPEND);
-        }
-        else
-        {
-            if (ScannerStatus != DatawedgeKey.SCANNER_STATUS_IDLE || forceDisable)
-            {
-                ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_DISABLE);
-            }
-        }
+        //if (!forceDisable && (ScannerStatus == DatawedgeKey.SCANNER_STATUS_WAITING
+        //    || ScannerStatus == DatawedgeKey.SCANNER_STATUS_SCANNING))
+        //{
+        //    IsSuspended = true;
+        //    ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_SUSPEND);
+        //}
+        //else
+        //{
+        //    if (ScannerStatus != DatawedgeKey.SCANNER_STATUS_IDLE || forceDisable)
+        //    {
+        ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_DISABLE);
+        //}
+        //}
     }
 
     /// <summary>
@@ -173,21 +173,21 @@ public class ZebraScannerService : IScannerService
     /// <param name="forceEnable">Forces scanner enable</param>
     public void EnableScanner(bool forceEnable = false)
     {
-        try
-        {
-            if (ScannerStatus == DatawedgeKey.SCANNER_STATUS_IDLE)
-            {
-                ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_RESUME);
-            }
-            else
-            {
-                ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_ENABLE);
-            }
-        }
-        finally
-        {
-            IsSuspended = false;
-        }
+        //try
+        //{
+        //    if (ScannerStatus == DatawedgeKey.SCANNER_STATUS_IDLE)
+        //    {
+        //        ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_RESUME);
+        //    }
+        //    else
+        //    {
+        ChangeScannerStatus(IntentActionKey.SCANNER_PLUGIN_ENABLE);
+        //    }
+        //}
+        //finally
+        //{
+        //    IsSuspended = false;
+        //}
     }
 
     // Possible values:
@@ -410,9 +410,9 @@ public class ZebraScannerService : IScannerService
             intent.PutExtra(extraKey, extras);
             context.SendOrderedBroadcast(intent, null);
         }
-        catch(Exception ex) 
+        catch (Exception ex)
         {
-        
+
         }
     }
 
